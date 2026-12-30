@@ -1,4 +1,4 @@
-const CACHE_NAME = 'caishitong-shell-v6';
+const CACHE_NAME = 'caishitong-online-v7';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -31,14 +31,16 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Only handle same-origin static app requests; never touch Auth/API/external origins
+  // Only handle same-origin static shell; NEVER cache /api/* live endpoints or auth/external origins
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/__') || url.pathname === '/healthz') return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/__') || url.pathname === '/healthz') {
+    return;
+  }
 
-  // Navigation requests: network-first, fallback to cached index.html when offline
+  // Online-first navigation: always fetch fresh app from network, fallback to cached shell only when truly offline
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -51,7 +53,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static app assets: network-first with cache fallback so updates arrive seamlessly while offline works reliably
+  // Static app assets: online-first with cache fallback
   event.respondWith(
     fetch(req)
       .then((res) => {

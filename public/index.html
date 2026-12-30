@@ -29,27 +29,30 @@
           </span>
           <div class="min-w-0">
             <div class="font-semibold text-sm sm:text-base tracking-tight truncate">财史通<span class="hidden sm:inline"> · 金融教室</span></div>
-            <div class="hidden lg:block text-xs text-[var(--muted-foreground)] truncate">四季进阶 32 课 · 32 个互动实验 · 64 张知识卡</div>
+            <div class="hidden lg:block text-xs text-[var(--muted-foreground)] truncate">联网实时行情与去噪 · 四季 32 课 · 14 篇动态专题 · 64 张知识卡</div>
           </div>
         </button>
 
         <!-- Primary Navigation Tabs -->
         <nav aria-label="主导航" class="order-3 w-full md:order-none md:w-auto border-t border-[var(--border)] md:border-t-0 py-1.5 md:py-0 flex items-center justify-between md:justify-start gap-1 overflow-x-auto no-scrollbar">
-          <button id="nav-map" data-view="map" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
+          <button id="nav-live" data-view="live" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
+            今日动态
+          </button>
+          <button id="nav-map" data-view="map" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
             学习地图
           </button>
-          <button id="nav-timeline" data-view="timeline" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
+          <button id="nav-timeline" data-view="timeline" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
             时间轴
           </button>
-          <button id="nav-lesson" data-view="lesson" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
-            开始上课
+          <button id="nav-lesson" data-view="lesson" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
+            <span class="sm:hidden">上课</span><span class="hidden sm:inline">开始上课</span>
           </button>
-          <button id="nav-vault" data-view="vault" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1">
+          <button id="nav-vault" data-view="vault" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1">
             <span>知识库</span>
             <span id="nav-vault-badge" class="hidden sm:inline-block px-1.5 py-0.5 rounded-full text-xs tabular-nums bg-[var(--secondary)] text-[var(--secondary-foreground)]">0/64</span>
           </button>
-          <button id="nav-tools" data-view="tools" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
-            实用工具
+          <button id="nav-tools" data-view="tools" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
+            <span class="sm:hidden">工具</span><span class="hidden sm:inline">实用工具</span>
           </button>
         </nav>
 
@@ -153,7 +156,7 @@
           <div class="hidden sm:block p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
             <div class="font-medium">电脑端快捷键</div>
             <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-x-3 gap-y-1">
-              <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">5</kbd> 切换板块</span>
+              <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">6</kbd> 切换板块</span>
               <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">←</kbd><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">→</kbd> 切换步骤</span>
               <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">/</kbd> 搜知识库</span>
               <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono">D</kbd> 深浅主题</span>
@@ -3428,7 +3431,7 @@
 
       function createFreshState() {
         return {
-          view: 'map', // 'map' | 'timeline' | 'lesson' | 'vault' | 'tools'
+          view: 'live', // 'live' | 'map' | 'timeline' | 'lesson' | 'vault' | 'tools'
           mapSeason: 'all', // 'all' | 's1' | 's2' | 's3' | 's4'
           readingSeason: 'all', // 'all' | '1' | '2' | '3' | '4'
           activeLessonId: 1,
@@ -3438,6 +3441,7 @@
           conceptNotes: {}, // { [conceptId]: string }
           srs: {}, // { [conceptId]: { intervalDays: number, reps: number, ease: number, nextReviewAt: number, lastReviewedAt: number } }
           wrongQuestions: {}, // { ["1_0"]: { lessonId, qIdx, wrongCount, lastWrongAt } }
+          journalEntries: [], // [{ entryId, title, content, tag, lessonId, createdAt, updatedAt }]
           freeMode: false,
           vaultTab: 'concepts', // 'concepts' | 'graph' | 'mistakes'
           vaultFilterSeason: 'all', // 'all' | 's1' | 's2' | 's3' | 's4'
@@ -3599,6 +3603,282 @@
           if (!typingThisNote) {
             renderApp();
           }
+        }
+      }
+
+      // ============================================================
+      // 2B. ONLINE LIVE MODE STATE, API FETCHERS & CLOUD JOURNAL
+      // ============================================================
+      const JOURNAL_TAGS = [
+        { id: 'observe', label: '冷静观察', colorVar: '--primary' },
+        { id: 'plan', label: '执行计划', colorVar: '--success' },
+        { id: 'caution', label: '警惕过热', colorVar: '--warning' },
+        { id: 'review', label: '复盘反思', colorVar: '--accent' }
+      ];
+
+      let liveState = {
+        initialized: false,
+        marketLoading: false,
+        marketError: null,
+        marketData: null,
+        newsLoading: false,
+        newsError: null,
+        newsData: null,
+        dailyLoading: false,
+        dailyError: null,
+        dailyData: null,
+        articlesLoading: false,
+        articlesError: null,
+        articlesList: null,
+        showArticleLibrary: false,
+        articleExpanded: false,
+        selectedArticleId: null,
+        quizOffset: 0,
+        dailyQuizSelections: {},
+        journalDraft: {
+          title: '',
+          tag: 'observe',
+          lessonId: 0,
+          content: ''
+        },
+        journalSaving: false,
+        deletingJournalId: null
+      };
+
+      function getTodayDateString() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Shanghai',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(new Date());
+        } catch (e) {
+          const d = new Date();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${d.getFullYear()}-${m}-${day}`;
+        }
+      }
+
+      function formatClockTime(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return '';
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function formatNewsTime(pubDateStr) {
+        if (!pubDateStr) return '';
+        const d = new Date(pubDateStr);
+        if (Number.isNaN(d.getTime())) return '';
+        const diffMs = Date.now() - d.getTime();
+        if (diffMs >= 0 && diffMs < 60 * 60 * 1000) {
+          const mins = Math.max(1, Math.floor(diffMs / 60000));
+          return mins <= 1 ? '刚刚' : `${mins} 分钟前`;
+        }
+        if (diffMs >= 0 && diffMs < 24 * 60 * 60 * 1000) {
+          const hrs = Math.floor(diffMs / 3600000);
+          return `${hrs} 小时前`;
+        }
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${m}-${day} ${hh}:${mm}`;
+      }
+
+      function formatJournalTime(ts) {
+        if (!ts) return '';
+        const d = new Date(Number(ts));
+        if (Number.isNaN(d.getTime())) return '';
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${y}-${m}-${day} ${hh}:${mm}`;
+      }
+
+      function formatLiveNumber(val, symbol) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return '--';
+        if (symbol === '^TNX') return n.toFixed(3);
+        if (symbol === 'USD/CNY') return n.toFixed(4);
+        if (symbol === 'USD/JPY') return n.toFixed(2);
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      async function fetchLiveMarketPulse(forceRefresh = false) {
+        liveState.marketLoading = true;
+        liveState.marketError = null;
+        if (state.view === 'live') renderApp();
+        try {
+          const url = forceRefresh ? '/api/live/market-pulse?refresh=1' : '/api/live/market-pulse';
+          const res = await fetch(url, { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || '实时行情暂时不可达');
+          }
+          liveState.marketData = data;
+          liveState.marketError = null;
+        } catch (err) {
+          liveState.marketError = err && err.message ? err.message : '实时行情暂时不可达';
+        } finally {
+          liveState.marketLoading = false;
+          if (state.view === 'live') renderApp();
+        }
+      }
+
+      async function fetchLiveNews(forceRefresh = false) {
+        liveState.newsLoading = true;
+        liveState.newsError = null;
+        if (state.view === 'live') renderApp();
+        try {
+          const url = forceRefresh ? '/api/live/news?refresh=1' : '/api/live/news';
+          const res = await fetch(url, { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || '今日财经资讯暂时不可达');
+          }
+          liveState.newsData = data;
+          liveState.newsError = null;
+        } catch (err) {
+          liveState.newsError = err && err.message ? err.message : '今日财经资讯暂时不可达';
+        } finally {
+          liveState.newsLoading = false;
+          if (state.view === 'live') renderApp();
+        }
+      }
+
+      async function fetchLiveDaily(options = {}) {
+        const { quizOffset = liveState.quizOffset, articleId = liveState.selectedArticleId } = options;
+        liveState.dailyLoading = true;
+        liveState.dailyError = null;
+        if (state.view === 'live') renderApp();
+        try {
+          const params = new URLSearchParams();
+          params.set('quizOffset', String(quizOffset));
+          if (articleId) params.set('articleId', articleId);
+          const res = await fetch(`/api/live/daily?${params.toString()}`, { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.error) || '每日专题与随堂考加载失败');
+          }
+          liveState.dailyData = data;
+          liveState.dailyError = null;
+        } catch (err) {
+          liveState.dailyError = err && err.message ? err.message : '每日专题与随堂考加载失败';
+        } finally {
+          liveState.dailyLoading = false;
+          if (state.view === 'live') renderApp();
+        }
+      }
+
+      async function fetchLiveArticles() {
+        if (liveState.articlesLoading) return;
+        liveState.articlesLoading = true;
+        liveState.articlesError = null;
+        if (state.view === 'live') renderApp();
+        try {
+          const res = await fetch('/api/live/articles', { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok || !Array.isArray(data.articles)) {
+            throw new Error((data && data.error) || '专题库暂时不可达');
+          }
+          liveState.articlesList = data.articles;
+          liveState.articlesError = null;
+        } catch (err) {
+          liveState.articlesError = err && err.message ? err.message : '专题库暂时不可达';
+        } finally {
+          liveState.articlesLoading = false;
+          if (state.view === 'live') renderApp();
+        }
+      }
+
+      async function loadLiveDashboard(options = {}) {
+        const { forceRefresh = false } = options;
+        liveState.initialized = true;
+        await Promise.all([
+          fetchLiveDaily({ quizOffset: liveState.quizOffset, articleId: liveState.selectedArticleId }),
+          fetchLiveMarketPulse(forceRefresh),
+          fetchLiveNews(forceRefresh)
+        ]);
+        if (forceRefresh) {
+          if (!liveState.marketError || !liveState.newsError) {
+            showToast('已刷新今日实时行情与财经头条！', 'success');
+          } else {
+            showToast('网络暂时不可达，离线课程与工具仍可正常使用', 'warning');
+          }
+        }
+      }
+
+      async function handleSaveJournalEntry() {
+        const title = String(liveState.journalDraft.title || '').trim();
+        const content = String(liveState.journalDraft.content || '').trim();
+        if (!title) {
+          showToast('请先写一句观察标题（例如：今天标普波动复盘）', 'warning');
+          const titleEl = document.getElementById('journal-title-input');
+          if (titleEl) titleEl.focus();
+          return;
+        }
+        if (!content) {
+          showToast('请先写下你的观察内容或行动原则', 'warning');
+          const contentEl = document.getElementById('journal-content-input');
+          if (contentEl) contentEl.focus();
+          return;
+        }
+        if (!window.FinCloudSync || typeof window.FinCloudSync.saveJournalEntry !== 'function') {
+          showToast('多端云同步服务暂未就绪，请稍后重试', 'warning');
+          return;
+        }
+        if (liveState.journalSaving) return;
+
+        liveState.journalSaving = true;
+        renderApp();
+        try {
+          const ok = await window.FinCloudSync.saveJournalEntry({
+            title: title.slice(0, 120),
+            content: content.slice(0, 1500),
+            tag: liveState.journalDraft.tag || 'observe',
+            lessonId: Number(liveState.journalDraft.lessonId) || 0
+          });
+          if (ok) {
+            liveState.journalDraft = {
+              title: '',
+              tag: liveState.journalDraft.tag || 'observe',
+              lessonId: 0,
+              content: ''
+            };
+            showToast('观察日记已保存到云端，手机与电脑自动同步！', 'success');
+          } else if (!authUser) {
+            showToast('未完成登录，登录 Google 账号后即可保存并多端同步观察日记', 'warning');
+          } else {
+            showToast('日记保存未成功，请检查网络后重试', 'warning');
+          }
+        } finally {
+          liveState.journalSaving = false;
+          renderApp();
+        }
+      }
+
+      async function handleDeleteJournalEntry(entryId) {
+        if (!entryId || !window.FinCloudSync || typeof window.FinCloudSync.deleteJournalEntry !== 'function') return;
+        if (!window.confirm('确定要删除这条云端实战观察日记吗？删除后无法恢复。')) return;
+        liveState.deletingJournalId = entryId;
+        renderApp();
+        try {
+          const ok = await window.FinCloudSync.deleteJournalEntry(entryId);
+          if (ok) {
+            showToast('已删除该条观察日记', 'success');
+          } else {
+            showToast('删除失败，请稍后重试', 'warning');
+          }
+        } finally {
+          liveState.deletingJournalId = null;
+          renderApp();
         }
       }
 
@@ -6112,6 +6392,711 @@
       }
 
       // ============================================================
+      // 4B. VIEW 0: ONLINE LIVE MODE (今日动态)
+      // ============================================================
+      function renderLiveView() {
+        const todayDate = (liveState.dailyData && liveState.dailyData.date) || getTodayDateString();
+        const isRefreshing = liveState.marketLoading || liveState.newsLoading || liveState.dailyLoading;
+        const marketOk = Boolean(liveState.marketData && liveState.marketData.ok && Array.isArray(liveState.marketData.indicators));
+        const updatedTimeStr = marketOk ? formatClockTime(liveState.marketData.fetchedAt) : '';
+        const nextLessonId = getNextRecommendedLessonId();
+        const nextLesson = LESSONS.find((l) => l.id === nextLessonId);
+        const totalArticles = (liveState.dailyData && liveState.dailyData.totalArticles) || (liveState.articlesList ? liveState.articlesList.length : 14);
+
+        // Status pill
+        let statusBadgeHtml = '';
+        if (marketOk) {
+          statusBadgeHtml = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--success);"></span>
+              <span>联网实时模式 · 数据更新于 ${escapeHtml(updatedTimeStr || '刚刚')}${liveState.marketData.stale ? '（稍早前快照）' : ''}</span>
+            </span>
+          `;
+        } else if (liveState.marketLoading) {
+          statusBadgeHtml = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--accent);"></span>
+              <span>正在同步今日全球行情与资讯…</span>
+            </span>
+          `;
+        } else {
+          statusBadgeHtml = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)]" style="color:var(--warning);">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--warning);"></span>
+              <span>当前处于弱网/离线状态 · 课程与计算器仍可正常使用</span>
+            </span>
+          `;
+        }
+
+        // Macro summary text
+        let macroSummaryHtml = '';
+        if (marketOk && liveState.marketData.macroSummary) {
+          macroSummaryHtml = `<p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(liveState.marketData.macroSummary)}</p>`;
+        } else if (liveState.marketLoading) {
+          macroSummaryHtml = `
+            <div class="space-y-1.5">
+              <div class="h-3.5 w-11/12 rounded bg-[var(--secondary)]"></div>
+              <div class="h-3.5 w-3/4 rounded bg-[var(--secondary)]"></div>
+            </div>
+          `;
+        } else {
+          macroSummaryHtml = `<p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">暂时未能连接外部行情接口。你可以点击右上角「刷新实时内容」重试，或直接阅读下方专题加餐、随堂考与四季 32 课。</p>`;
+        }
+
+        // ------------------------------------------------------------
+        // Section A: Live Market Pulse Cards
+        // ------------------------------------------------------------
+        let marketGridHtml = '';
+        if (marketOk && liveState.marketData.indicators.length > 0) {
+          marketGridHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+              ${liveState.marketData.indicators.map((item) => {
+                const priceText = formatLiveNumber(item.price, item.symbol);
+                const hasChange = typeof item.changePct === 'number' && Number.isFinite(item.changePct);
+                let changeColor = 'var(--muted-foreground)';
+                let changeText = '参考汇率';
+                if (hasChange) {
+                  if (item.changePct > 0) {
+                    changeColor = 'var(--success)';
+                    changeText = `+${item.changePct.toFixed(2)}%`;
+                  } else if (item.changePct < 0) {
+                    changeColor = 'var(--error)';
+                    changeText = `${item.changePct.toFixed(2)}%`;
+                  } else {
+                    changeText = '0.00%';
+                  }
+                }
+                const has52w =
+                  typeof item.position52wPct === 'number' &&
+                  Number.isFinite(item.position52wPct) &&
+                  typeof item.high52w === 'number' &&
+                  typeof item.low52w === 'number';
+                const posPct = has52w ? Math.max(0, Math.min(100, Math.round(item.position52wPct))) : 0;
+                const ddVal = typeof item.drawdownFromHighPct === 'number' && Number.isFinite(item.drawdownFromHighPct)
+                  ? item.drawdownFromHighPct
+                  : 0;
+                const ddText = ddVal === 0 ? '0.0%' : `${ddVal.toFixed(1)}%`;
+                const barColor = posPct >= 80 ? 'var(--accent)' : 'var(--primary)';
+                const unitInline = item.unit === '%' ? '%' : '';
+                const unitSuffix = item.unit && item.unit !== '%' ? `<span class="text-xs font-normal text-[var(--muted-foreground)] ml-1">${escapeHtml(item.unit)}</span>` : '';
+
+                return `
+                  <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2.5 shadow-sm">
+                    <div class="space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-semibold text-sm text-[var(--foreground)] leading-snug">${escapeHtml(item.name)}</h3>
+                        <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] whitespace-nowrap shrink-0">${escapeHtml(item.category)}</span>
+                      </div>
+
+                      <div class="flex items-baseline justify-between gap-2 flex-wrap">
+                        <div class="text-xl font-bold tabular-nums tracking-tight text-[var(--foreground)]">
+                          ${escapeHtml(priceText)}${unitInline}${unitSuffix}
+                        </div>
+                        <span class="text-xs font-semibold tabular-nums px-2 py-0.5 rounded-md bg-[var(--content)]" style="color:${changeColor};">
+                          ${escapeHtml(changeText)}
+                        </span>
+                      </div>
+
+                      ${has52w ? `
+                        <div class="space-y-1 pt-0.5">
+                          <div class="flex items-center justify-between gap-1 text-xs tabular-nums text-[var(--muted-foreground)]">
+                            <span>52周分位 ${posPct}%</span>
+                            <span>距52周高点 ${escapeHtml(ddText)}</span>
+                          </div>
+                          <div class="h-1.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
+                            <div class="h-full rounded-full transition-all" style="width:${Math.max(4, posPct)}%; background:${barColor};"></div>
+                          </div>
+                          <div class="flex items-center justify-between text-xs tabular-nums text-[var(--muted-foreground)] opacity-85">
+                            <span>低 ${escapeHtml(formatLiveNumber(item.low52w, item.symbol))}${unitInline}</span>
+                            <span>高 ${escapeHtml(formatLiveNumber(item.high52w, item.symbol))}${unitInline}</span>
+                          </div>
+                        </div>
+                      ` : `
+                        <div class="text-xs text-[var(--muted-foreground)] pt-0.5">
+                          ${liveState.marketData.fxDate ? `基准日：${escapeHtml(liveState.marketData.fxDate)}` : '全球主要货币实时参考汇率'}
+                        </div>
+                      `}
+
+                      ${item.coachNote ? `
+                        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed text-[var(--foreground)]">
+                          <span class="font-semibold" style="color:var(--primary);">教学解读：</span>${escapeHtml(item.coachNote)}
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    <div class="pt-1 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                      <button data-open-lesson="${Number(item.lessonId) || 1}" class="text-xs font-medium text-[var(--link)] hover:underline">
+                        关联第 ${Number(item.lessonId) || 1} 课 →
+                      </button>
+                      <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(item.symbol)}</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (liveState.marketLoading) {
+          marketGridHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+              ${Array.from({ length: 8 }).map(() => `
+                <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="h-4 w-20 rounded bg-[var(--secondary)]"></div>
+                    <div class="h-4 w-14 rounded-full bg-[var(--secondary)]"></div>
+                  </div>
+                  <div class="h-7 w-28 rounded bg-[var(--secondary)]"></div>
+                  <div class="h-2 w-full rounded-full bg-[var(--secondary)]"></div>
+                  <div class="h-14 w-full rounded-lg bg-[var(--content)]"></div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          marketGridHtml = `
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 text-center space-y-2.5">
+              <div class="text-sm font-medium text-[var(--foreground)]">实时行情暂时无法加载</div>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(liveState.marketError || '网络连接波动，请稍后刷新重试。')}</p>
+              <button id="retry-market-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                重新获取行情
+              </button>
+            </div>
+          `;
+        }
+
+        // ------------------------------------------------------------
+        // Section B: Today's Special Article + 14-Article Library
+        // ------------------------------------------------------------
+        const todayArticleFromDaily = liveState.dailyData && liveState.dailyData.todayArticle ? liveState.dailyData.todayArticle : null;
+        let activeArticle = todayArticleFromDaily;
+        if (liveState.selectedArticleId && Array.isArray(liveState.articlesList)) {
+          const found = liveState.articlesList.find((a) => a.id === liveState.selectedArticleId);
+          if (found) activeArticle = found;
+        }
+        const isTodayRecommended = Boolean(activeArticle && todayArticleFromDaily && activeArticle.id === todayArticleFromDaily.id);
+
+        let articleLibraryHtml = '';
+        if (liveState.showArticleLibrary) {
+          if (liveState.articlesLoading && !liveState.articlesList) {
+            articleLibraryHtml = `
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 text-xs text-[var(--muted-foreground)]">
+                正在载入全部 ${totalArticles} 篇动态专题库…
+              </div>
+            `;
+          } else if (liveState.articlesError && !liveState.articlesList) {
+            articleLibraryHtml = `
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 text-xs text-[var(--muted-foreground)]">
+                专题目录加载失败：${escapeHtml(liveState.articlesError)}
+              </div>
+            `;
+          } else if (Array.isArray(liveState.articlesList) && liveState.articlesList.length > 0) {
+            articleLibraryHtml = `
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3.5 space-y-3 fade-in">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-semibold text-[var(--foreground)]">全部 ${liveState.articlesList.length} 篇动态专题库（点击任意一篇立即精读）</div>
+                  <button id="close-article-library-btn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">收起目录</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${liveState.articlesList.map((art) => {
+                    const selected = activeArticle && activeArticle.id === art.id;
+                    return `
+                      <button data-select-article="${escapeHtml(art.id)}" class="text-left p-3 rounded-lg border transition-colors space-y-1 ${
+                        selected
+                          ? 'bg-[var(--card)] border-[var(--primary)] shadow-sm'
+                          : 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]'
+                      }">
+                        <div class="flex items-center justify-between gap-1.5 text-xs">
+                          <span class="font-medium" style="color:${selected ? 'var(--primary)' : 'var(--accent)'};">${escapeHtml(art.category)} · ${escapeHtml(art.tag)}</span>
+                          <span class="text-[var(--muted-foreground)] whitespace-nowrap">${Number(art.readMinutes) || 5} 分钟</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)] leading-snug">${escapeHtml(art.title)}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        let articleBodyHtml = '';
+        if (activeArticle) {
+          const relIds = Array.isArray(activeArticle.relatedLessonIds) ? activeArticle.relatedLessonIds : [];
+          const sections = Array.isArray(activeArticle.sections) ? activeArticle.sections : [];
+          articleBodyHtml = `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${isTodayRecommended ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">今日推荐</span>` : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">专题选读</span>`}
+                  <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(activeArticle.category)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--content)] text-[var(--muted-foreground)]">${escapeHtml(activeArticle.tag)}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">约 ${Number(activeArticle.readMinutes) || 5} 分钟精读</span>
+                </div>
+                <button id="toggle-article-library-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors whitespace-nowrap">
+                  ${liveState.showArticleLibrary ? '收起专题库' : `浏览全部 ${totalArticles} 篇专题库`}
+                </button>
+              </div>
+
+              ${articleLibraryHtml}
+
+              <div class="space-y-2">
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] leading-snug">${escapeHtml(activeArticle.title)}</h3>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(activeArticle.summary)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button data-toggle-article-expand="1" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+                    ${liveState.articleExpanded ? '收起全文 ↑' : '展开精读全文 ↓'}
+                  </button>
+                  ${relIds.map((lid) => `
+                    <button data-open-lesson="${Number(lid)}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--link)] hover:bg-[var(--secondary)] transition-colors">
+                      关联第 ${Number(lid)} 课
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${liveState.articleExpanded ? `
+                <div class="pt-4 border-t border-[var(--border)] space-y-4 fade-in">
+                  ${sections.map((sec) => `
+                    <div class="space-y-1.5">
+                      <h4 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${escapeHtml(sec.heading)}</h4>
+                      <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(sec.body)}</p>
+                    </div>
+                  `).join('')}
+
+                  ${activeArticle.keyTakeaway ? `
+                    <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]" style="border-left: 4px solid var(--accent);">
+                      <div class="text-xs font-semibold mb-1" style="color:var(--accent);">带走这一句核心心法</div>
+                      <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(activeArticle.keyTakeaway)}</p>
+                    </div>
+                  ` : ''}
+
+                  <div class="flex justify-end">
+                    <button data-toggle-article-expand="1" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)]">
+                      收起全文 ↑
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else if (liveState.dailyLoading) {
+          articleBodyHtml = `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+              <div class="h-4 w-32 rounded bg-[var(--secondary)]"></div>
+              <div class="h-6 w-3/4 rounded bg-[var(--secondary)]"></div>
+              <div class="h-12 w-full rounded bg-[var(--content)]"></div>
+            </div>
+          `;
+        } else {
+          articleBodyHtml = `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 text-xs text-[var(--muted-foreground)]">
+              今日专题暂时未能加载（${escapeHtml(liveState.dailyError || '请稍后刷新')}）。
+            </div>
+          `;
+        }
+
+        // ------------------------------------------------------------
+        // Section C: Daily Quiz (今日一题)
+        // ------------------------------------------------------------
+        const todayQuiz = liveState.dailyData && liveState.dailyData.todayQuiz ? liveState.dailyData.todayQuiz : null;
+        let quizHtml = '';
+        if (todayQuiz) {
+          const chosenIdx = liveState.dailyQuizSelections[todayQuiz.id];
+          const answered = chosenIdx !== undefined;
+          const isCorrect = answered && chosenIdx === todayQuiz.answer;
+          const letters = ['A', 'B', 'C', 'D'];
+
+          quizHtml = `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base font-bold text-[var(--foreground)]">今日一题 · 每日动态实战随堂考</h2>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)]" style="color:var(--primary);">${escapeHtml(todayQuiz.topic)}</span>
+                </div>
+                <button id="next-daily-quiz-btn" ${liveState.dailyLoading ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors whitespace-nowrap disabled:opacity-60">
+                  ${liveState.dailyLoading ? '切换中…' : '换一道动态题'}
+                </button>
+              </div>
+
+              <p class="text-sm sm:text-base font-medium leading-relaxed text-[var(--foreground)]">${escapeHtml(todayQuiz.q)}</p>
+
+              <div class="grid grid-cols-1 gap-2">
+                ${(todayQuiz.options || []).map((opt, idx) => {
+                  let styleStr = '';
+                  let extraCls = 'bg-[var(--content)] border-[var(--border)] hover:bg-[var(--secondary)]';
+                  let badgeBg = 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
+                  if (answered) {
+                    if (idx === todayQuiz.answer) {
+                      styleStr = 'border-color: var(--success);';
+                      extraCls = 'bg-[var(--content)]';
+                      badgeBg = 'text-white';
+                    } else if (idx === chosenIdx) {
+                      styleStr = 'border-color: var(--error);';
+                      extraCls = 'bg-[var(--content)]';
+                      badgeBg = 'text-white';
+                    } else {
+                      extraCls = 'bg-[var(--content)] border-[var(--border)] opacity-65';
+                    }
+                  }
+                  const badgeStyle = answered && idx === todayQuiz.answer
+                    ? 'background: var(--success);'
+                    : answered && idx === chosenIdx
+                      ? 'background: var(--error);'
+                      : '';
+                  return `
+                    <button
+                      data-daily-quiz-id="${escapeHtml(todayQuiz.id)}"
+                      data-daily-quiz-opt="${idx}"
+                      ${answered ? 'disabled' : ''}
+                      style="${styleStr}"
+                      class="w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-2.5 text-xs sm:text-sm ${extraCls}"
+                    >
+                      <span style="${badgeStyle}" class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeBg}">${letters[idx] || idx + 1}</span>
+                      <span class="leading-relaxed text-[var(--foreground)]">${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${answered ? `
+                <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2 fade-in">
+                  <div class="text-xs sm:text-sm leading-relaxed">
+                    <strong style="color:${isCorrect ? 'var(--success)' : 'var(--error)'};">${isCorrect ? '判断准确！' : `选偏了，正确答案是 ${letters[todayQuiz.answer] || ''}：`}</strong>
+                    <span class="text-[var(--foreground)]">${escapeHtml(todayQuiz.explain)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button data-open-lesson="${Number(todayQuiz.relatedLessonId) || 1}" class="text-xs font-semibold text-[var(--link)] hover:underline">
+                      查看关联第 ${Number(todayQuiz.relatedLessonId) || 1} 课 →
+                    </button>
+                    <button id="next-daily-quiz-btn-after" data-next-daily-quiz="1" class="text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                      再来一题 →
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else if (liveState.dailyLoading) {
+          quizHtml = `
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+              <div class="h-4 w-44 rounded bg-[var(--secondary)]"></div>
+              <div class="h-12 w-full rounded bg-[var(--content)]"></div>
+            </div>
+          `;
+        }
+
+        // ------------------------------------------------------------
+        // Section D: Today's Financial Headlines + Lesson 30 Denoising
+        // ------------------------------------------------------------
+        const newsOk = Boolean(liveState.newsData && liveState.newsData.ok && Array.isArray(liveState.newsData.items) && liveState.newsData.items.length > 0);
+        let newsListHtml = '';
+        if (newsOk) {
+          newsListHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${liveState.newsData.items.map((item) => {
+                const isHype = item.tone === 'hype';
+                const timeStr = formatNewsTime(item.pubDate);
+                const safeExternalLink = typeof item.link === 'string' && item.link.startsWith('https://') ? item.link : null;
+                return `
+                  <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2.5 shadow-sm">
+                    <div class="space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="font-medium text-[var(--foreground)] truncate max-w-[140px]">${escapeHtml(item.source || '财经快讯')}</span>
+                          ${timeStr ? `<span class="text-[var(--muted-foreground)] whitespace-nowrap">· ${escapeHtml(timeStr)}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          ${item.topicTag ? `<span class="px-2 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">${escapeHtml(item.topicTag)}</span>` : ''}
+                          ${isHype
+                            ? `<span class="px-2 py-0.5 rounded-full font-semibold" style="background:rgba(183,121,31,0.14); color:var(--warning); border:1px solid var(--warning);">含情绪词 · 建议降温</span>`
+                            : `<span class="px-2 py-0.5 rounded-full font-medium bg-[var(--content)] border border-[var(--border)]" style="color:var(--success);">偏中性资讯</span>`
+                          }
+                        </div>
+                      </div>
+
+                      <h3 class="text-sm font-semibold leading-snug text-[var(--foreground)]">${escapeHtml(item.title)}</h3>
+
+                      <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed text-[var(--muted-foreground)]">
+                        <span class="font-semibold text-[var(--foreground)]">去噪提示：</span>${escapeHtml(item.denoiseTip || '')}
+                      </div>
+                    </div>
+
+                    <div class="pt-1 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+                      <button data-open-lesson="${Number(item.relatedLessonId) || 30}" class="font-medium text-[var(--link)] hover:underline">
+                        关联第 ${Number(item.relatedLessonId) || 30} 课 →
+                      </button>
+                      ${safeExternalLink ? `
+                        <a href="${escapeHtml(safeExternalLink)}" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline whitespace-nowrap">
+                          查看原文 ↗
+                        </a>
+                      ` : ''}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (liveState.newsLoading) {
+          newsListHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${Array.from({ length: 4 }).map(() => `
+                <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+                  <div class="h-3.5 w-40 rounded bg-[var(--secondary)]"></div>
+                  <div class="h-5 w-11/12 rounded bg-[var(--secondary)]"></div>
+                  <div class="h-12 w-full rounded-lg bg-[var(--content)]"></div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          newsListHtml = `
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 text-center space-y-2">
+              <div class="text-sm font-medium text-[var(--foreground)]">今日财经头条暂时不可达</div>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(liveState.newsError || '请稍后点击刷新重试，或先学习第 30 课「去噪读报」。')}</p>
+            </div>
+          `;
+        }
+
+        // ------------------------------------------------------------
+        // Section E: Cloud-Synced Study Journal (我的实战观察日记)
+        // ------------------------------------------------------------
+        const draft = liveState.journalDraft;
+        const entries = Array.isArray(state.journalEntries) ? state.journalEntries : [];
+
+        const journalListHtml = entries.length > 0
+          ? `
+            <div class="space-y-2.5">
+              ${entries.map((entry) => {
+                const tagMeta = JOURNAL_TAGS.find((t) => t.id === entry.tag) || JOURNAL_TAGS[0];
+                const linkedLesson = entry.lessonId >= 1 ? LESSONS.find((l) => l.id === Number(entry.lessonId)) : null;
+                const isDeleting = liveState.deletingJournalId === entry.entryId;
+                return `
+                  <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded-full font-semibold bg-[var(--content)] border border-[var(--border)]" style="color:var(${tagMeta.colorVar});">${escapeHtml(tagMeta.label)}</span>
+                        <span class="text-[var(--muted-foreground)] tabular-nums">${escapeHtml(formatJournalTime(entry.createdAt || entry.updatedAt))}</span>
+                      </div>
+                      <button
+                        data-delete-journal="${escapeHtml(entry.entryId)}"
+                        ${isDeleting ? 'disabled' : ''}
+                        class="px-2 py-0.5 rounded text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--content)] transition-colors disabled:opacity-50"
+                      >
+                        ${isDeleting ? '删除中…' : '删除'}
+                      </button>
+                    </div>
+                    <h4 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${escapeHtml(entry.title)}</h4>
+                    <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(entry.content)}</p>
+                    ${linkedLesson ? `
+                      <div class="pt-1 border-t border-[var(--border)]">
+                        <button data-open-lesson="${linkedLesson.id}" class="text-xs font-medium text-[var(--link)] hover:underline">
+                          关联${escapeHtml(linkedLesson.number)} · ${escapeHtml(linkedLesson.title)} →
+                        </button>
+                      </div>
+                    ` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `
+          : authUser
+            ? `
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center space-y-2">
+                <div class="text-sm font-semibold text-[var(--foreground)]">还没有云端实战观察日记</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  结合上方今日行情或去噪头条，在左侧写下你的第一条观察记录（比如“为什么今天不追高”或“本月定投执行复盘”），手机与电脑都会实时同步。
+                </p>
+              </div>
+            `
+            : `
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center space-y-3">
+                <div class="text-sm font-semibold text-[var(--foreground)]">登录后查看并多端同步你的观察日记</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  你可以直接在左侧开始写日记，点击「保存到云端日记」时再登录 Google 账号；也可以现在先登录查看此前在手机或电脑上写下的记录。
+                </p>
+                <button data-trigger-signin="1" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                  Google 登录查看日记
+                </button>
+              </div>
+            `;
+
+        return `
+          <div class="space-y-6 fade-in">
+            <!-- Live Status & Refresh Hero Bar -->
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums">${escapeHtml(todayDate)}</span>
+                  ${statusBadgeHtml}
+                </div>
+                <button id="refresh-live-btn" ${isRefreshing ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors flex items-center gap-1.5 whitespace-nowrap disabled:opacity-60">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  <span>${isRefreshing ? '正在刷新…' : '刷新实时内容'}</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div class="space-y-1">
+                  <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">今日动态 · 全球市场脉搏与实战读报</h1>
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">把每天的真实行情、利率汇率与财经新闻，变成巩固 32 课金融常识的活教材。</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  ${nextLesson ? `
+                    <button data-open-lesson="${nextLesson.id}" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity whitespace-nowrap">
+                      继续学习${escapeHtml(nextLesson.number)} →
+                    </button>
+                  ` : ''}
+                  <button data-goto-view="map" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors whitespace-nowrap">
+                    学习地图
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="text-xs font-semibold" style="color:var(--primary);">今日宏观一句话速览</div>
+                ${macroSummaryHtml}
+              </div>
+            </section>
+
+            <!-- Section A: Global Live Market Pulse -->
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">全球核心市场脉搏</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">不止看涨跌，更看 52 周区间位置、历史回撤深度与对应的资产配置原则</p>
+                </div>
+                <button data-goto-view="tools" class="text-xs font-medium text-[var(--link)] hover:underline whitespace-nowrap">打开 7 款实战计算器 →</button>
+              </div>
+              ${marketGridHtml}
+            </section>
+
+            <!-- Section B: Today's Special Article + 14-Article Dynamic Library -->
+            <section class="space-y-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">今日专题加餐</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">每日轮播 1 篇深度加餐（共 ${totalArticles} 篇），涵盖跨境 QDII 溢价、三大宽基对比、地理商路与金融史危机复盘</p>
+              </div>
+              ${articleBodyHtml}
+            </section>
+
+            <!-- Section C: Today's Dynamic Quiz -->
+            <section>
+              ${quizHtml}
+            </section>
+
+            <!-- Section D: Today's Headlines & Lesson 30 Denoising -->
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">今日财经头条 · 第 30 课「去噪读报」</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">自动标注煽动性情绪词并给出冷静阅读提示，把新闻噪音变成理性训练场</p>
+                </div>
+                <button data-open-lesson="30" class="text-xs font-medium text-[var(--link)] hover:underline whitespace-nowrap">复习第 30 课：新闻去噪 →</button>
+              </div>
+              ${newsListHtml}
+            </section>
+
+            <!-- Section E: Cloud-Synced Study Journal -->
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">我的实战观察日记</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">把今天对行情、情绪与个人纪律的思考写下来，登录后自动在手机和电脑间同步</p>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)]" style="color:${authUser ? 'var(--success)' : 'var(--muted-foreground)'};">
+                  ${authUser ? `已云同步 · 共 ${entries.length} 条记录` : '保存时将引导 Google 登录同步'}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 shadow-sm">
+                  <div class="space-y-1.5">
+                    <label for="journal-title-input" class="block text-xs font-semibold text-[var(--foreground)]">观察标题</label>
+                    <input
+                      id="journal-title-input"
+                      type="text"
+                      maxlength="120"
+                      value="${escapeHtml(draft.title)}"
+                      placeholder="例如：美债利率走高时的定投心法 / 避开高溢价 ETF"
+                      class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="text-xs font-semibold text-[var(--foreground)]">心态标签</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${JOURNAL_TAGS.map((t) => {
+                        const active = draft.tag === t.id;
+                        return `
+                          <button
+                            type="button"
+                            data-journal-tag="${t.id}"
+                            class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                              active
+                                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                                : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+                            }"
+                          >
+                            ${escapeHtml(t.label)}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="journal-lesson-select" class="block text-xs font-semibold text-[var(--foreground)]">关联课程（可选）</label>
+                    <select
+                      id="journal-lesson-select"
+                      class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+                    >
+                      <option value="0" ${Number(draft.lessonId) === 0 ? 'selected' : ''}>不关联具体课程</option>
+                      ${LESSONS.map((l) => `
+                        <option value="${l.id}" ${Number(draft.lessonId) === l.id ? 'selected' : ''}>${escapeHtml(l.number)} · ${escapeHtml(l.title)}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <label for="journal-content-input" class="font-semibold text-[var(--foreground)]">观察与纪律记录</label>
+                      <span id="journal-char-count" class="text-[var(--muted-foreground)] tabular-nums">${draft.content.length} / 1500</span>
+                    </div>
+                    <textarea
+                      id="journal-content-input"
+                      rows="4"
+                      maxlength="1500"
+                      placeholder="写下今天看到的市场事实、剥离掉的情绪噪音，以及你准备坚持的长期操作纪律…"
+                      class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] leading-relaxed focus:outline-none focus:border-[var(--primary)] resize-y"
+                    >${escapeHtml(draft.content)}</textarea>
+                  </div>
+
+                  <button
+                    id="save-journal-btn"
+                    type="button"
+                    ${liveState.journalSaving ? 'disabled' : ''}
+                    class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity disabled:opacity-60"
+                  >
+                    ${liveState.journalSaving ? '正在同步到云端…' : '保存到云端日记'}
+                  </button>
+                </div>
+
+                <div class="lg:col-span-7">
+                  ${journalListHtml}
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      // ============================================================
       // 5. VIEW 1: LEARNING MAP
       // ============================================================
       function renderMapView() {
@@ -8071,7 +9056,7 @@
 
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           const active = btn.dataset.view === state.view;
-          btn.className = `nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+          btn.className = `nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1 ${
             active
               ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
               : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]'
@@ -8146,7 +9131,10 @@
         let selEnd = null;
         if (
           activeEl &&
-          (activeEl.id === 'vault-search-input' || (activeEl.dataset && activeEl.dataset.noteId))
+          (activeEl.id === 'vault-search-input' ||
+            activeEl.id === 'journal-title-input' ||
+            activeEl.id === 'journal-content-input' ||
+            (activeEl.dataset && activeEl.dataset.noteId))
         ) {
           restoreFocusId = activeEl.id;
           try {
@@ -8159,7 +9147,9 @@
         }
 
         const main = document.getElementById('main-content');
-        if (state.view === 'map') {
+        if (state.view === 'live') {
+          main.innerHTML = renderLiveView();
+        } else if (state.view === 'map') {
           main.innerHTML = renderMapView();
         } else if (state.view === 'timeline') {
           main.innerHTML = renderTimelineView();
@@ -8216,6 +9206,9 @@
           changedPosition = true;
         }
         renderApp();
+        if (view === 'live' && !liveState.initialized) {
+          loadLiveDashboard({ forceRefresh: false });
+        }
         if (changedPosition && authUser) {
           syncProgressToCloud({ promptSignIn: false });
         }
@@ -8415,7 +9408,7 @@
         }
 
         // Cloud Auth controls
-        if (target.id === 'cloud-signin-btn' || target.id === 'settings-signin-btn') {
+        if (target.id === 'cloud-signin-btn' || target.id === 'settings-signin-btn' || target.dataset.triggerSignin) {
           if (window.FinCloudSync) {
             window.FinCloudSync.signIn();
           }
@@ -8435,7 +9428,78 @@
         }
 
         if (target.id === 'brand-home-btn') {
-          setView('map');
+          setView('live');
+          return;
+        }
+
+        if (target.id === 'refresh-live-btn') {
+          loadLiveDashboard({ forceRefresh: true });
+          return;
+        }
+
+        if (target.id === 'retry-market-btn') {
+          fetchLiveMarketPulse(true);
+          return;
+        }
+
+        if (target.id === 'toggle-article-library-btn') {
+          liveState.showArticleLibrary = !liveState.showArticleLibrary;
+          if (liveState.showArticleLibrary && !liveState.articlesList) {
+            fetchLiveArticles();
+          } else {
+            renderApp();
+          }
+          return;
+        }
+
+        if (target.id === 'close-article-library-btn') {
+          liveState.showArticleLibrary = false;
+          renderApp();
+          return;
+        }
+
+        if (target.dataset.selectArticle) {
+          liveState.selectedArticleId = target.dataset.selectArticle;
+          liveState.articleExpanded = true;
+          liveState.showArticleLibrary = false;
+          renderApp();
+          return;
+        }
+
+        if (target.dataset.toggleArticleExpand) {
+          liveState.articleExpanded = !liveState.articleExpanded;
+          renderApp();
+          return;
+        }
+
+        if (target.id === 'next-daily-quiz-btn' || target.dataset.nextDailyQuiz) {
+          liveState.quizOffset += 1;
+          fetchLiveDaily({ quizOffset: liveState.quizOffset, articleId: liveState.selectedArticleId });
+          return;
+        }
+
+        if (target.dataset.dailyQuizId && target.dataset.dailyQuizOpt !== undefined) {
+          const qid = target.dataset.dailyQuizId;
+          if (liveState.dailyQuizSelections[qid] === undefined) {
+            liveState.dailyQuizSelections[qid] = Number(target.dataset.dailyQuizOpt);
+            renderApp();
+          }
+          return;
+        }
+
+        if (target.dataset.journalTag) {
+          liveState.journalDraft.tag = target.dataset.journalTag;
+          renderApp();
+          return;
+        }
+
+        if (target.id === 'save-journal-btn') {
+          handleSaveJournalEntry();
+          return;
+        }
+
+        if (target.dataset.deleteJournal) {
+          handleDeleteJournalEntry(target.dataset.deleteJournal);
           return;
         }
 
@@ -8873,14 +9937,22 @@
         }
       });
 
-      // Track IME composition in concept note textareas so snapshots never disrupt typing
+      // Track IME composition in concept note & journal inputs so snapshots never disrupt typing
       document.addEventListener('compositionstart', (e) => {
-        if (e.target && e.target.dataset && e.target.dataset.noteId) {
+        const t = e.target;
+        if (
+          t &&
+          ((t.dataset && t.dataset.noteId) || t.id === 'journal-title-input' || t.id === 'journal-content-input')
+        ) {
           isComposingNote = true;
         }
       });
       document.addEventListener('compositionend', (e) => {
-        if (e.target && e.target.dataset && e.target.dataset.noteId) {
+        const t = e.target;
+        if (
+          t &&
+          ((t.dataset && t.dataset.noteId) || t.id === 'journal-title-input' || t.id === 'journal-content-input')
+        ) {
           isComposingNote = false;
           if (pendingDeferredRender) {
             pendingDeferredRender = false;
@@ -8902,10 +9974,29 @@
         }
       });
 
-      // Delegated input events (sliders, search, notes)
+      // Delegated change events (journal lesson dropdown)
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t && t.id === 'journal-lesson-select') {
+          liveState.journalDraft.lessonId = Number(t.value) || 0;
+        }
+      });
+
+      // Delegated input events (sliders, search, notes, journal)
       document.addEventListener('input', (e) => {
         const t = e.target;
         const rerenderLab = rerenderActiveLab;
+
+        if (t.id === 'journal-title-input') {
+          liveState.journalDraft.title = t.value;
+          return;
+        }
+        if (t.id === 'journal-content-input') {
+          liveState.journalDraft.content = t.value;
+          const countEl = document.getElementById('journal-char-count');
+          if (countEl) countEl.textContent = `${t.value.length} / 1500`;
+          return;
+        }
 
         if (t.id === 'lab-reserve-slider') {
           labState.reserveRate = Number(t.value);
@@ -9094,7 +10185,7 @@
         });
       });
 
-      // Desktop keyboard shortcuts: 1-5 switch views, / searches vault, D toggles theme, ArrowLeft/Right step lesson
+      // Desktop keyboard shortcuts: 1-6 switch views, / searches vault, D toggles theme, ArrowLeft/Right step lesson
       document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
@@ -9108,7 +10199,7 @@
         });
         if (anyModalOpen) return;
 
-        const viewHotkeys = { '1': 'map', '2': 'timeline', '3': 'lesson', '4': 'vault', '5': 'tools' };
+        const viewHotkeys = { '1': 'live', '2': 'map', '3': 'timeline', '4': 'lesson', '5': 'vault', '6': 'tools' };
         if (viewHotkeys[e.key]) {
           e.preventDefault();
           setView(viewHotkeys[e.key]);
@@ -9151,11 +10242,11 @@
         }
       });
 
-      // Support OS desktop/taskbar shortcut deep links (/?view=lesson|tools|vault|timeline|map)
+      // Support OS desktop/taskbar shortcut deep links (/?view=live|lesson|tools|vault|timeline|map)
       (function applyInitialViewFromUrl() {
         try {
           const v = new URLSearchParams(window.location.search).get('view');
-          if (v && ['map', 'timeline', 'lesson', 'vault', 'tools'].includes(v)) {
+          if (v && ['live', 'map', 'timeline', 'lesson', 'vault', 'tools'].includes(v)) {
             state.view = v;
           }
         } catch (err) {
@@ -9181,6 +10272,7 @@
               state.conceptMastery = {};
               state.conceptNotes = {};
               state.srs = {};
+              state.journalEntries = [];
               state.freeMode = false;
               quizSelections = {};
               mistakeSelections = {};
@@ -9310,6 +10402,11 @@
 
             renderApp({ fromSnapshot: true });
           },
+          onJournalSnapshot(entries) {
+            if (!authUser) return;
+            state.journalEntries = Array.isArray(entries) ? entries.slice() : [];
+            renderApp({ fromSnapshot: true });
+          },
           onSyncError(message) {
             console.error('Multi-device sync error:', message);
             showToast('多端同步出现波动，请稍后重试', 'warning');
@@ -9353,7 +10450,10 @@
         updateOnlineStatus();
         window.addEventListener('online', () => {
           updateOnlineStatus();
-          showToast('网络已恢复，学习进度会自动同步', 'success');
+          showToast('网络已恢复，学习进度与实时动态会自动同步', 'success');
+          if (state.view === 'live' && (!liveState.initialized || liveState.marketError || liveState.newsError)) {
+            loadLiveDashboard({ forceRefresh: false });
+          }
         });
         window.addEventListener('offline', () => {
           updateOnlineStatus();
@@ -9406,7 +10506,7 @@
               </div>
               <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
                 <div class="font-semibold text-xs">电脑桌面端专属体验：</div>
-                <div class="text-xs text-[var(--muted-foreground)]">支持右键任务栏图标直达「上课 / 工具箱 / 知识库」，支持键盘 <strong>1–5 切板块、/ 搜知识库、D 切深色模式</strong>，且与手机端实时云同步！</div>
+                <div class="text-xs text-[var(--muted-foreground)]">支持右键任务栏图标直达「今日动态 / 上课 / 工具箱 / 知识库」，支持键盘 <strong>1–6 切板块、/ 搜知识库、D 切深色模式</strong>，且与手机端实时云同步！</div>
               </div>
             `);
           }
@@ -9487,6 +10587,9 @@
       })();
 
       renderApp();
+      if (state.view === 'live') {
+        loadLiveDashboard({ forceRefresh: false });
+      }
     });
   </script>
 </body>

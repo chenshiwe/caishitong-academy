@@ -110,15 +110,18 @@ let unsubProgress = null;
 let unsubLessons = null;
 let unsubWrongs = null;
 let unsubCards = null;
+let unsubJournal = null;
 
 let latestBaseProgress = null;
 let latestCloudLessons = {};
 let latestCloudWrongs = {};
+let latestCloudJournalIds = [];
 
 let activeCallbacks = {
   onAuthChange: () => {},
   onProgressSnapshot: () => {},
   onCardsSnapshot: () => {},
+  onJournalSnapshot: () => {},
   onSyncError: () => {},
   onPopupFallback: () => {}
 };
@@ -140,9 +143,14 @@ function detachListeners() {
     unsubCards();
     unsubCards = null;
   }
+  if (unsubJournal) {
+    unsubJournal();
+    unsubJournal = null;
+  }
   latestBaseProgress = null;
   latestCloudLessons = {};
   latestCloudWrongs = {};
+  latestCloudJournalIds = [];
 }
 
 function emitMergedProgress() {
@@ -264,7 +272,6 @@ async function saveProgress(progressData) {
   try {
     await setDoc(doc(db, 'learningProgress', user.uid), basePayload);
 
-    // Sync changed or new per-lesson results
     for (const [lidStr, item] of Object.entries(nextLessons)) {
       const prev = latestCloudLessons[lidStr];
       if (
@@ -283,7 +290,6 @@ async function saveProgress(progressData) {
       }
     }
 
-    // Sync changed or new wrong questions
     for (const [qKey, item] of Object.entries(nextWrongs)) {
       const prev = latestCloudWrongs[qKey];
       if (
@@ -302,7 +308,6 @@ async function saveProgress(progressData) {
       }
     }
 
-    // Delete cleared wrong questions
     for (const existingKey of Object.keys(latestCloudWrongs)) {
       if (!nextWrongs[existingKey]) {
         await deleteDoc(doc(db, 'wrongQuestions', `${user.uid}__${existingKey}`));
@@ -353,6 +358,66 @@ async function saveConceptCard(conceptId, cardData) {
   }
 }
 
+async function saveJournalEntry(entryData) {
+  const user = await ensureSignedInForSave();
+  if (!user) return false;
+  const now = Date.now();
+  const entryId =
+    entryData && typeof entryData.entryId === 'string' && /^j_[0-9]{10,16}$/.test(entryData.entryId)
+      ? entryData.entryId
+      : `j_${now}`;
+  const title = String((entryData && entryData.title) || '').trim().slice(0, 120);
+  const content = String((entryData && entryData.content) || '').trim().slice(0, 1500);
+  if (!title || !content) return false;
+  const allowedTags = ['observe', 'plan', 'caution', 'review'];
+  const tag = allowedTags.includes(entryData.tag) ? entryData.tag : 'observe';
+  const lessonId = clampInt(entryData.lessonId, 0, 32, 0);
+  const createdAt = clampInt(entryData.createdAt, 0, 9999999999999, now);
+  const updatedAt = Math.max(createdAt, now);
+
+  const docId = `${user.uid}__${entryId}`;
+  const path = `studyJournal/${docId}`;
+  try {
+    await setDoc(doc(db, 'studyJournal', docId), {
+      ownerId: user.uid,
+      entryId,
+      title,
+      content,
+      tag,
+      lessonId,
+      createdAt,
+      updatedAt
+    });
+    return true;
+  } catch (err) {
+    try {
+      handleFirestoreError(err, OperationType.WRITE, path);
+    } catch (wrapped) {
+      activeCallbacks.onSyncError(wrapped.message);
+    }
+    return false;
+  }
+}
+
+async function deleteJournalEntry(entryId) {
+  const user = auth.currentUser;
+  if (!user) return false;
+  if (typeof entryId !== 'string' || !/^j_[0-9]{10,16}$/.test(entryId)) return false;
+  const docId = `${user.uid}__${entryId}`;
+  const path = `studyJournal/${docId}`;
+  try {
+    await deleteDoc(doc(db, 'studyJournal', docId));
+    return true;
+  } catch (err) {
+    try {
+      handleFirestoreError(err, OperationType.DELETE, path);
+    } catch (wrapped) {
+      activeCallbacks.onSyncError(wrapped.message);
+    }
+    return false;
+  }
+}
+
 async function resetUserCloudData(existingConceptIds) {
   const user = auth.currentUser;
   if (!user) return false;
@@ -375,6 +440,12 @@ async function resetUserCloudData(existingConceptIds) {
     for (const cid of ids) {
       if (!/^c([1-9]|[12][0-9]|3[0-2])_[12]$/.test(cid)) continue;
       await deleteDoc(doc(db, 'conceptCards', `${user.uid}__${cid}`));
+    }
+
+    for (const jid of latestCloudJournalIds) {
+      if (/^j_[0-9]{10,16}$/.test(jid)) {
+        await deleteDoc(doc(db, 'studyJournal', `${user.uid}__${jid}`));
+      }
     }
     return true;
   } catch (err) {
@@ -515,6 +586,35 @@ function init(callbacks) {
         }
       }
     );
+
+    const journalQuery = query(
+      collection(db, 'studyJournal'),
+      where('ownerId', '==', user.uid)
+    );
+    unsubJournal = onSnapshot(
+      journalQuery,
+      (snap) => {
+        const entries = [];
+        const ids = [];
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data && data.entryId) {
+            entries.push(data);
+            ids.push(data.entryId);
+          }
+        });
+        entries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        latestCloudJournalIds = ids;
+        activeCallbacks.onJournalSnapshot(entries);
+      },
+      (err) => {
+        try {
+          handleFirestoreError(err, OperationType.LIST, 'studyJournal');
+        } catch (wrapped) {
+          activeCallbacks.onSyncError(wrapped.message);
+        }
+      }
+    );
   });
 }
 
@@ -525,6 +625,8 @@ window.FinCloudSync = {
   ensureSignedInForSave,
   saveProgress,
   saveConceptCard,
+  saveJournalEntry,
+  deleteJournalEntry,
   resetUserCloudData,
   getCurrentUser: () => auth.currentUser,
   isEmbeddedFrame,

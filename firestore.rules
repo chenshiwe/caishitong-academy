@@ -31,6 +31,15 @@ rules_version = '2';
 //    - nextReviewAt: int (required, >= 0)
 //    - lastReviewedAt: int (required, >= 0)
 //    - updatedAt: int (required, >= 0)
+// 5. Collection studyJournal (ID: {uid}__{entryId})
+//    - ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    - entryId: string (required, immutable, matches ^j_[0-9]{10,16}$, size 12..18)
+//    - title: string (required, size 1..120)
+//    - content: string (required, size 1..1500)
+//    - tag: string (required, 'observe' | 'plan' | 'caution' | 'review')
+//    - lessonId: int (required, 0..32)
+//    - createdAt: int (required, immutable, >= 0)
+//    - updatedAt: int (required, >= 0)
 //
 // Access Matrix:
 // - learningProgress/{progressId}:
@@ -53,6 +62,11 @@ rules_version = '2';
 //     list: owner (resource.data.ownerId == auth.uid);
 //     create: owner (isValidConceptCard, ownerId == auth.uid, cardId == auth.uid + '__' + conceptId);
 //     update: owner (isValidConceptCard, resource.data.ownerId == auth.uid, ownerId & conceptId immutable).
+// - studyJournal/{journalId}:
+//     get/delete: owner ((resource == null && isOwnedJournalId(journalId)) or (resource != null && resource.data.ownerId == auth.uid));
+//     list: owner (resource.data.ownerId == auth.uid);
+//     create: owner (isValidStudyJournal, ownerId == auth.uid, journalId == auth.uid + '__' + entryId);
+//     update: owner (isValidStudyJournal, resource.data.ownerId == auth.uid, ownerId, entryId & createdAt immutable).
 // - All other paths: default deny.
 
 service cloud.firestore {
@@ -87,6 +101,11 @@ service cloud.firestore {
     function isOwnedCardId(cardId) {
       return hasOwnedPrefix(cardId)
         && ownedSuffix(cardId).matches('^c([1-9]|[12][0-9]|3[0-2])_[12]$');
+    }
+
+    function isOwnedJournalId(journalId) {
+      return hasOwnedPrefix(journalId)
+        && ownedSuffix(journalId).matches('^j_[0-9]{10,16}$');
     }
 
     function hasRequiredFields(fields) {
@@ -215,6 +234,51 @@ service cloud.firestore {
       && data.updatedAt >= 0;
     }
 
+    function isValidStudyJournal(data) {
+      return hasRequiredFields([
+        'ownerId',
+        'entryId',
+        'title',
+        'content',
+        'tag',
+        'lessonId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && hasOnlyAllowedFields([
+        'ownerId',
+        'entryId',
+        'title',
+        'content',
+        'tag',
+        'lessonId',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.ownerId is string
+      && data.ownerId.size() >= 1
+      && data.ownerId.size() <= 128
+      && data.entryId is string
+      && data.entryId.size() >= 12
+      && data.entryId.size() <= 18
+      && data.entryId.matches('^j_[0-9]{10,16}$')
+      && data.title is string
+      && data.title.size() >= 1
+      && data.title.size() <= 120
+      && data.content is string
+      && data.content.size() >= 1
+      && data.content.size() <= 1500
+      && data.tag is string
+      && (data.tag == 'observe' || data.tag == 'plan' || data.tag == 'caution' || data.tag == 'review')
+      && data.lessonId is int
+      && data.lessonId >= 0
+      && data.lessonId <= 32
+      && data.createdAt is int
+      && data.createdAt >= 0
+      && data.updatedAt is int
+      && data.updatedAt >= data.createdAt;
+    }
+
     match /learningProgress/{progressId} {
       allow get: if isOwner(progressId)
         && (resource == null || resource.data.ownerId == request.auth.uid);
@@ -285,6 +349,25 @@ service cloud.firestore {
         && areImmutableFieldsUnchanged(['ownerId', 'conceptId']);
       allow delete: if isAuthenticated()
         && ((resource == null && isOwnedCardId(cardId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+    }
+
+    match /studyJournal/{journalId} {
+      allow get: if isAuthenticated()
+        && ((resource == null && isOwnedJournalId(journalId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isValidStudyJournal(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && journalId == request.auth.uid + '__' + request.resource.data.entryId;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidStudyJournal(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'entryId', 'createdAt']);
+      allow delete: if isAuthenticated()
+        && ((resource == null && isOwnedJournalId(journalId))
           || (resource != null && resource.data.ownerId == request.auth.uid));
     }
   }

@@ -40,6 +40,13 @@
   ],
   "shortcuts": [
     {
+      "name": "今日实时动态",
+      "short_name": "今日动态",
+      "description": "查看实时全球行情、财经去噪快讯、每日专题与今日一题",
+      "url": "/?view=live",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "继续上课",
       "short_name": "上课",
       "description": "直接进入当前学习课程",

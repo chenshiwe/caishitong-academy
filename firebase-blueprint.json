@@ -150,6 +150,54 @@
         }
       },
       "required": ["ownerId", "conceptId", "mastery", "note", "intervalDays", "reps", "ease", "nextReviewAt", "lastReviewedAt", "updatedAt"]
+    },
+    "StudyJournal": {
+      "title": "Study Journal Entry",
+      "description": "Per-user live market observation or reflection journal entry synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "entryId": {
+          "type": "string",
+          "description": "Deterministic entry identifier 'j_<timestamp>'",
+          "maxLength": 24,
+          "pattern": "^j_[0-9]{10,16}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short headline for the market observation",
+          "maxLength": 120
+        },
+        "content": {
+          "type": "string",
+          "description": "Learner reflection or live observation note",
+          "maxLength": 1500
+        },
+        "tag": {
+          "type": "string",
+          "description": "Observation mood tag ('observe', 'plan', 'caution', or 'review')",
+          "maxLength": 16,
+          "pattern": "^(observe|plan|caution|review)$"
+        },
+        "lessonId": {
+          "type": "integer",
+          "description": "Optional related lesson ID (0 for general, or 1 to 32)"
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds when created (immutable)"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last update"
+        }
+      },
+      "required": ["ownerId", "entryId", "title", "content", "tag", "lessonId", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -168,6 +216,10 @@
     "/conceptCards/{cardId}": {
       "schema": "ConceptCard",
       "description": "User-scoped knowledge base cards storing personal notes and SM-2 spaced repetition state, keyed by {uid}__{conceptId}"
+    },
+    "/studyJournal/{journalId}": {
+      "schema": "StudyJournal",
+      "description": "User-scoped live market observation and study reflection entries keyed by {uid}__{entryId}"
     }
   }
 }
