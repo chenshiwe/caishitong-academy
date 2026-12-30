@@ -1,0 +1,20 @@
+{
+  "name": "caishitong-academy",
+  "version": "4.0.0",
+  "description": "财史通 · 零基础四季 32 课历史金融与实操进阶互动教室",
+  "license": "MIT",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o public/styles.css --minify",
+    "build:firebase": "bun build src/firebase-client.js --outfile=public/firebase-client.js --target=browser --minify",
+    "build": "npm run build:firebase && npm run build:css",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase": "^11.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.4",
+    "tailwindcss": "^4.1.4"
+  }
+}

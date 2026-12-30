@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@source "../public/index.html";
+@source "../public/season4-data.js";
+
+:root {
+  --background: #F7F5F0;
+  --content: #F1EDE4;
+  --card: #FFFFFF;
+  --sidebar: #F3EFE6;
+  --border: #E2DDD2;
+  --card-border: #E6E1D6;
+  --foreground: #1F2328;
+  --muted-foreground: #5F6670;
+  --placeholder: #8C929C;
+  --primary: #214E3A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAE4D7;
+  --secondary-foreground: #262B31;
+  --accent: #B67A2E;
+  --link: #214E3A;
+  --success: #1F7A4D;
+  --warning: #B7791F;
+  --error: #C0392B;
+  --chart-1: #214E3A;
+  --chart-2: #B67A2E;
+  --chart-3: #3B6E8C;
+  --chart-4: #C05621;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #141716;
+    --content: #1B201E;
+    --card: #212624;
+    --sidebar: #181C1A;
+    --border: #313835;
+    --card-border: #313835;
+    --foreground: #ECEEEB;
+    --muted-foreground: #A3ACA7;
+    --placeholder: #727C77;
+    --primary: #3F8B68;
+    --primary-foreground: #FFFFFF;
+    --secondary: #2B3330;
+    --secondary-foreground: #E5EAE7;
+    --accent: #D79C4A;
+    --link: #68B892;
+    --success: #4BB57F;
+    --warning: #E0A84B;
+    --error: #E56B63;
+    --chart-1: #4BB57F;
+    --chart-2: #D79C4A;
+    --chart-3: #68A4C4;
+    --chart-4: #E07D4B;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #141716;
+  --content: #1B201E;
+  --card: #212624;
+  --sidebar: #181C1A;
+  --border: #313835;
+  --card-border: #313835;
+  --foreground: #ECEEEB;
+  --muted-foreground: #A3ACA7;
+  --placeholder: #727C77;
+  --primary: #3F8B68;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2B3330;
+  --secondary-foreground: #E5EAE7;
+  --accent: #D79C4A;
+  --link: #68B892;
+  --success: #4BB57F;
+  --warning: #E0A84B;
+  --error: #E56B63;
+  --chart-1: #4BB57F;
+  --chart-2: #D79C4A;
+  --chart-3: #68A4C4;
+  --chart-4: #E07D4B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.fade-in {
+  animation: fadeSlideIn 220ms ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.concept-highlight {
+  animation: conceptPulse 1.6s ease-out;
+}
+
+@keyframes conceptPulse {
+  0% {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

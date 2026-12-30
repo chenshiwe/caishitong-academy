@@ -1,0 +1,291 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection learningProgress (ID: {uid})
+//    - ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    - activeLessonId: int (required, 1..32)
+//    - activeStep: int (required, 0..3)
+//    - freeMode: bool (required)
+//    - updatedAt: int (required, >= 0)
+// 2. Collection lessonResults (ID: {uid}__{lessonId})
+//    - ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    - lessonId: int (required, immutable, 1..32)
+//    - score: int (required, 0..3)
+//    - total: int (required, 1..3)
+//    - passedAt: int (required, >= 0)
+// 3. Collection wrongQuestions (ID: {uid}__{lessonId}_{qIdx})
+//    - ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    - qKey: string (required, immutable, matches ^([1-9]|[12][0-9]|3[0-2])_[0-2]$, size 3..4)
+//    - lessonId: int (required, immutable, 1..32)
+//    - qIdx: int (required, immutable, 0..2)
+//    - wrongCount: int (required, 1..1000)
+//    - lastWrongAt: int (required, >= 0)
+// 4. Collection conceptCards (ID: {uid}__{conceptId})
+//    - ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//    - conceptId: string (required, immutable, matches ^c([1-9]|[12][0-9]|3[0-2])_[12]$, size 4..16)
+//    - mastery: string (required, 'review' or 'mastered')
+//    - note: string (required, size <= 2000)
+//    - intervalDays: number (required, 0..3650)
+//    - reps: int (required, 0..1000)
+//    - ease: number (required, 1.3..4.0)
+//    - nextReviewAt: int (required, >= 0)
+//    - lastReviewedAt: int (required, >= 0)
+//    - updatedAt: int (required, >= 0)
+//
+// Access Matrix:
+// - learningProgress/{progressId}:
+//     get/delete: owner (progressId == auth.uid, resource == null or resource.data.ownerId == auth.uid);
+//     list: owner (resource.data.ownerId == auth.uid);
+//     create: owner (isValidLearningProgress, progressId == auth.uid, ownerId == auth.uid);
+//     update: owner (isValidLearningProgress, progressId == auth.uid, resource.data.ownerId == auth.uid, ownerId immutable).
+// - lessonResults/{resultId}:
+//     get/delete: owner ((resource == null && isOwnedLessonResultId(resultId)) or (resource != null && resource.data.ownerId == auth.uid));
+//     list: owner (resource.data.ownerId == auth.uid);
+//     create: owner (isValidLessonResult, ownerId == auth.uid, resultId == auth.uid + '__' + string(lessonId));
+//     update: owner (isValidLessonResult, resource.data.ownerId == auth.uid, ownerId & lessonId immutable).
+// - wrongQuestions/{wrongId}:
+//     get/delete: owner ((resource == null && isOwnedWrongId(wrongId)) or (resource != null && resource.data.ownerId == auth.uid));
+//     list: owner (resource.data.ownerId == auth.uid);
+//     create: owner (isValidWrongQuestion, ownerId == auth.uid, wrongId == auth.uid + '__' + qKey, qKey == string(lessonId) + '_' + string(qIdx));
+//     update: owner (isValidWrongQuestion, resource.data.ownerId == auth.uid, ownerId, qKey, lessonId & qIdx immutable).
+// - conceptCards/{cardId}:
+//     get/delete: owner ((resource == null && isOwnedCardId(cardId)) or (resource != null && resource.data.ownerId == auth.uid));
+//     list: owner (resource.data.ownerId == auth.uid);
+//     create: owner (isValidConceptCard, ownerId == auth.uid, cardId == auth.uid + '__' + conceptId);
+//     update: owner (isValidConceptCard, resource.data.ownerId == auth.uid, ownerId & conceptId immutable).
+// - All other paths: default deny.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasOwnedPrefix(docId) {
+      return docId.size() > request.auth.uid.size() + 2
+        && docId[0:request.auth.uid.size() + 2] == request.auth.uid + '__';
+    }
+
+    function ownedSuffix(docId) {
+      return docId[request.auth.uid.size() + 2:docId.size()];
+    }
+
+    function isOwnedLessonResultId(resultId) {
+      return hasOwnedPrefix(resultId)
+        && ownedSuffix(resultId).matches('^([1-9]|[12][0-9]|3[0-2])$');
+    }
+
+    function isOwnedWrongId(wrongId) {
+      return hasOwnedPrefix(wrongId)
+        && ownedSuffix(wrongId).matches('^([1-9]|[12][0-9]|3[0-2])_[0-2]$');
+    }
+
+    function isOwnedCardId(cardId) {
+      return hasOwnedPrefix(cardId)
+        && ownedSuffix(cardId).matches('^c([1-9]|[12][0-9]|3[0-2])_[12]$');
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidLearningProgress(data) {
+      return hasRequiredFields(['ownerId', 'activeLessonId', 'activeStep', 'freeMode', 'updatedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'activeLessonId', 'activeStep', 'freeMode', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.activeLessonId is int
+        && data.activeLessonId >= 1
+        && data.activeLessonId <= 32
+        && data.activeStep is int
+        && data.activeStep >= 0
+        && data.activeStep <= 3
+        && data.freeMode is bool
+        && data.updatedAt is int
+        && data.updatedAt >= 0;
+    }
+
+    function isValidLessonResult(data) {
+      return hasRequiredFields(['ownerId', 'lessonId', 'score', 'total', 'passedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'lessonId', 'score', 'total', 'passedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.lessonId is int
+        && data.lessonId >= 1
+        && data.lessonId <= 32
+        && data.score is int
+        && data.score >= 0
+        && data.score <= 3
+        && data.total is int
+        && data.total >= 1
+        && data.total <= 3
+        && data.score <= data.total
+        && data.passedAt is int
+        && data.passedAt >= 0;
+    }
+
+    function isValidWrongQuestion(data) {
+      return hasRequiredFields(['ownerId', 'qKey', 'lessonId', 'qIdx', 'wrongCount', 'lastWrongAt'])
+        && hasOnlyAllowedFields(['ownerId', 'qKey', 'lessonId', 'qIdx', 'wrongCount', 'lastWrongAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.qKey is string
+        && data.qKey.size() >= 3
+        && data.qKey.size() <= 4
+        && data.qKey.matches('^([1-9]|[12][0-9]|3[0-2])_[0-2]$')
+        && data.lessonId is int
+        && data.lessonId >= 1
+        && data.lessonId <= 32
+        && data.qIdx is int
+        && data.qIdx >= 0
+        && data.qIdx <= 2
+        && data.qKey == string(data.lessonId) + '_' + string(data.qIdx)
+        && data.wrongCount is int
+        && data.wrongCount >= 1
+        && data.wrongCount <= 1000
+        && data.lastWrongAt is int
+        && data.lastWrongAt >= 0;
+    }
+
+    function isValidConceptCard(data) {
+      return hasRequiredFields([
+        'ownerId',
+        'conceptId',
+        'mastery',
+        'note',
+        'intervalDays',
+        'reps',
+        'ease',
+        'nextReviewAt',
+        'lastReviewedAt',
+        'updatedAt'
+      ])
+      && hasOnlyAllowedFields([
+        'ownerId',
+        'conceptId',
+        'mastery',
+        'note',
+        'intervalDays',
+        'reps',
+        'ease',
+        'nextReviewAt',
+        'lastReviewedAt',
+        'updatedAt'
+      ])
+      && data.ownerId is string
+      && data.ownerId.size() >= 1
+      && data.ownerId.size() <= 128
+      && data.conceptId is string
+      && data.conceptId.size() >= 4
+      && data.conceptId.size() <= 16
+      && data.conceptId.matches('^c([1-9]|[12][0-9]|3[0-2])_[12]$')
+      && data.mastery is string
+      && (data.mastery == 'review' || data.mastery == 'mastered')
+      && data.note is string
+      && data.note.size() <= 2000
+      && data.intervalDays is number
+      && data.intervalDays >= 0
+      && data.intervalDays <= 3650
+      && data.reps is int
+      && data.reps >= 0
+      && data.reps <= 1000
+      && data.ease is number
+      && data.ease >= 1.3
+      && data.ease <= 4.0
+      && data.nextReviewAt is int
+      && data.nextReviewAt >= 0
+      && data.lastReviewedAt is int
+      && data.lastReviewedAt >= 0
+      && data.updatedAt is int
+      && data.updatedAt >= 0;
+    }
+
+    match /learningProgress/{progressId} {
+      allow get: if isOwner(progressId)
+        && (resource == null || resource.data.ownerId == request.auth.uid);
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(progressId)
+        && isValidLearningProgress(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isOwner(progressId)
+        && resource.data.ownerId == request.auth.uid
+        && isValidLearningProgress(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId']);
+      allow delete: if isOwner(progressId)
+        && (resource == null || resource.data.ownerId == request.auth.uid);
+    }
+
+    match /lessonResults/{resultId} {
+      allow get: if isAuthenticated()
+        && ((resource == null && isOwnedLessonResultId(resultId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isValidLessonResult(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && resultId == request.auth.uid + '__' + string(request.resource.data.lessonId);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidLessonResult(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'lessonId']);
+      allow delete: if isAuthenticated()
+        && ((resource == null && isOwnedLessonResultId(resultId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+    }
+
+    match /wrongQuestions/{wrongId} {
+      allow get: if isAuthenticated()
+        && ((resource == null && isOwnedWrongId(wrongId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isValidWrongQuestion(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && wrongId == request.auth.uid + '__' + request.resource.data.qKey;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidWrongQuestion(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'qKey', 'lessonId', 'qIdx']);
+      allow delete: if isAuthenticated()
+        && ((resource == null && isOwnedWrongId(wrongId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+    }
+
+    match /conceptCards/{cardId} {
+      allow get: if isAuthenticated()
+        && ((resource == null && isOwnedCardId(cardId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && isValidConceptCard(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && cardId == request.auth.uid + '__' + request.resource.data.conceptId;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidConceptCard(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'conceptId']);
+      allow delete: if isAuthenticated()
+        && ((resource == null && isOwnedCardId(cardId))
+          || (resource != null && resource.data.ownerId == request.auth.uid));
+    }
+  }
+}

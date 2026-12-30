@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "LearningProgress": {
+      "title": "Learning Progress",
+      "description": "Per-user active course position and mode preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "activeLessonId": {
+          "type": "integer",
+          "description": "Current active lesson ID (1 to 32)"
+        },
+        "activeStep": {
+          "type": "integer",
+          "description": "Current step within active lesson (0 to 3)"
+        },
+        "freeMode": {
+          "type": "boolean",
+          "description": "Whether free exploration mode is enabled"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last update"
+        }
+      },
+      "required": ["ownerId", "activeLessonId", "activeStep", "freeMode", "updatedAt"]
+    },
+    "LessonResult": {
+      "title": "Lesson Result",
+      "description": "Per-user passing quiz record for a single lesson.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "lessonId": {
+          "type": "integer",
+          "description": "Lesson identifier (1 to 32)"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Best quiz score (0 to 3)"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total quiz questions in the lesson (1 to 3)"
+        },
+        "passedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the lesson was passed"
+        }
+      },
+      "required": ["ownerId", "lessonId", "score", "total", "passedAt"]
+    },
+    "WrongQuestion": {
+      "title": "Wrong Question",
+      "description": "Per-user missed quiz question stored in the mistake review bank until answered correctly.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "qKey": {
+          "type": "string",
+          "description": "Composite question key '{lessonId}_{qIdx}'",
+          "maxLength": 8,
+          "pattern": "^([1-9]|[12][0-9]|3[0-2])_[0-2]$"
+        },
+        "lessonId": {
+          "type": "integer",
+          "description": "Lesson identifier (1 to 32)"
+        },
+        "qIdx": {
+          "type": "integer",
+          "description": "Zero-based quiz question index (0 to 2)"
+        },
+        "wrongCount": {
+          "type": "integer",
+          "description": "Number of times missed (1 to 1000)"
+        },
+        "lastWrongAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds when last missed"
+        }
+      },
+      "required": ["ownerId", "qKey", "lessonId", "qIdx", "wrongCount", "lastWrongAt"]
+    },
+    "ConceptCard": {
+      "title": "Concept Card",
+      "description": "Per-user knowledge vault record for a financial concept, storing mastery status, personal notes, and SM-2 spaced repetition scheduling fields.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "conceptId": {
+          "type": "string",
+          "description": "Canonical concept identifier (c1_1 through c32_2)",
+          "maxLength": 16,
+          "pattern": "^c([1-9]|[12][0-9]|3[0-2])_[12]$"
+        },
+        "mastery": {
+          "type": "string",
+          "description": "Self-assessed mastery status ('review' or 'mastered')",
+          "maxLength": 16,
+          "pattern": "^(review|mastered)$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Learner's personal study note for this concept",
+          "maxLength": 2000
+        },
+        "intervalDays": {
+          "type": "number",
+          "description": "Current SM-2 review interval in days (0 to 3650)"
+        },
+        "reps": {
+          "type": "integer",
+          "description": "Consecutive successful review repetitions (0 to 1000)"
+        },
+        "ease": {
+          "type": "number",
+          "description": "SM-2 ease factor (1.3 to 4.0)"
+        },
+        "nextReviewAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the concept is next due for review"
+        },
+        "lastReviewedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last flashcard review (0 if never reviewed)"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last update"
+        }
+      },
+      "required": ["ownerId", "conceptId", "mastery", "note", "intervalDays", "reps", "ease", "nextReviewAt", "lastReviewedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/learningProgress/{progressId}": {
+      "schema": "LearningProgress",
+      "description": "User-scoped scalar active position and mode preferences keyed by Firebase Auth UID"
+    },
+    "/lessonResults/{resultId}": {
+      "schema": "LessonResult",
+      "description": "User-scoped per-lesson quiz pass records keyed by {uid}__{lessonId}"
+    },
+    "/wrongQuestions/{wrongId}": {
+      "schema": "WrongQuestion",
+      "description": "User-scoped missed quiz question records keyed by {uid}__{lessonId}_{qIdx}"
+    },
+    "/conceptCards/{cardId}": {
+      "schema": "ConceptCard",
+      "description": "User-scoped knowledge base cards storing personal notes and SM-2 spaced repetition state, keyed by {uid}__{conceptId}"
+    }
+  }
+}
