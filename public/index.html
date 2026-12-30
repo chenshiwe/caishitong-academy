@@ -28,13 +28,13 @@
             史
           </span>
           <div class="min-w-0">
-            <div class="font-semibold text-sm sm:text-base tracking-tight truncate">财史通<span class="hidden sm:inline"> · 金融教室</span></div>
-            <div class="hidden lg:block text-xs text-[var(--muted-foreground)] truncate">联网实时行情与去噪 · 四季 32 课 · 14 篇动态专题 · 64 张知识卡</div>
+            <div class="font-semibold text-sm sm:text-base tracking-tight truncate">财史通<span class="hidden xl:inline"> · 金融教室</span></div>
+            <div class="hidden 2xl:block text-xs text-[var(--muted-foreground)] truncate">联网实时行情与去噪 · 四季 32 课 · 14 篇动态专题 · 64 张知识卡</div>
           </div>
         </button>
 
         <!-- Primary Navigation Tabs -->
-        <nav aria-label="主导航" class="order-3 w-full md:order-none md:w-auto border-t border-[var(--border)] md:border-t-0 py-1.5 md:py-0 flex items-center justify-between md:justify-start gap-1 overflow-x-auto no-scrollbar">
+        <nav aria-label="主导航" class="order-3 w-full md:order-none md:w-auto md:shrink-0 border-t border-[var(--border)] md:border-t-0 py-1.5 md:py-0 flex items-center justify-between md:justify-start gap-1 overflow-x-auto no-scrollbar">
           <button id="nav-live" data-view="live" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
             今日动态
           </button>
@@ -49,7 +49,7 @@
           </button>
           <button id="nav-vault" data-view="vault" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1">
             <span>知识库</span>
-            <span id="nav-vault-badge" class="hidden sm:inline-block px-1.5 py-0.5 rounded-full text-xs tabular-nums bg-[var(--secondary)] text-[var(--secondary-foreground)]">0/64</span>
+            <span id="nav-vault-badge" class="hidden lg:inline-block px-1.5 py-0.5 rounded-full text-xs tabular-nums bg-[var(--secondary)] text-[var(--secondary-foreground)]">0/64</span>
           </button>
           <button id="nav-tools" data-view="tools" class="nav-tab px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors">
             <span class="sm:hidden">工具</span><span class="hidden sm:inline">实用工具</span>
@@ -58,7 +58,7 @@
 
         <!-- Right Progress, Cloud Sync, Theme & Settings -->
         <div class="h-12 md:h-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div class="hidden xl:flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="hidden 2xl:flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">
             <span>已通关</span>
             <span id="header-progress-text" class="font-semibold text-[var(--foreground)] tabular-nums">0 / 32</span>
           </div>
@@ -67,13 +67,13 @@
               Google 登录同步
             </button>
           </div>
-          <button id="install-app-btn" title="安装到手机桌面像 App 一样打开" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors text-xs font-medium whitespace-nowrap flex items-center gap-1" aria-label="安装到手机桌面">
+          <button id="install-app-btn" title="安装到电脑/手机桌面像 App 一样打开" class="px-2 xl:px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors text-xs font-medium whitespace-nowrap flex items-center gap-1" aria-label="安装到电脑或手机桌面">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span class="hidden sm:inline">装到桌面</span>
+            <span class="hidden xl:inline">装到桌面</span>
           </button>
           <button id="theme-toggle-btn" title="切换深色/浅色主题" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--foreground)] transition-colors text-xs" aria-label="切换深色或浅色主题">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
